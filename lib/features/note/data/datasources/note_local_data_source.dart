@@ -23,7 +23,12 @@ class NoteLocalDataSourceImpl implements NoteLocalDataSource {
     final dbPath = await getDatabasesPath();
     final path = join(dbPath, filePath);
 
-    return await openDatabase(path, version: 1, onCreate: _createDB);
+    return await openDatabase(
+      path,
+      version: 2,
+      onCreate: _createDB,
+      onUpgrade: _onUpgrade,
+    );
   }
 
   Future _createDB(Database db, int version) async {
@@ -32,9 +37,16 @@ class NoteLocalDataSourceImpl implements NoteLocalDataSource {
       id TEXT PRIMARY KEY,
       title TEXT,
       content TEXT,
-      date TEXT
+      date TEXT,
+      imagePath TEXT
     )
     ''');
+  }
+
+  Future _onUpgrade(Database db, int oldVersion, int newVersion) async {
+    if (oldVersion < 2) {
+      await db.execute('ALTER TABLE notes ADD COLUMN imagePath TEXT');
+    }
   }
 
   @override

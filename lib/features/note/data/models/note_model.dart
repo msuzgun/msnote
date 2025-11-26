@@ -6,6 +6,7 @@ class NoteModel extends Note {
     required super.title,
     required super.content,
     required super.date,
+    super.imagePath,
   });
 
   factory NoteModel.fromJson(Map<String, dynamic> json) {
@@ -14,6 +15,7 @@ class NoteModel extends Note {
       title: json['title'],
       content: json['content'],
       date: DateTime.parse(json['date']),
+      imagePath: json['imagePath'],
     );
   }
 
@@ -23,6 +25,7 @@ class NoteModel extends Note {
       'title': title,
       'content': content,
       'date': date.toIso8601String(),
+      'imagePath': imagePath,
     };
   }
 
@@ -32,6 +35,7 @@ class NoteModel extends Note {
       title: note.title,
       content: note.content,
       date: note.date,
+      imagePath: note.imagePath,
     );
   }
 }
