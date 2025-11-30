@@ -8,6 +8,7 @@ import '../bloc/note_bloc.dart';
 import '../bloc/note_event.dart';
 import '../bloc/note_state.dart';
 import 'note_add_edit_page.dart';
+import 'timeline_page.dart';
 
 class NoteListPage extends StatelessWidget {
   const NoteListPage({super.key});
@@ -24,6 +25,19 @@ class NoteListPage extends StatelessWidget {
             color: Colors.black87,
           ),
         ),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.timeline, color: Colors.black87),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const TimelinePage(),
+                ),
+              );
+            },
+          ),
+        ],
         backgroundColor: Colors.transparent,
         elevation: 0,
         centerTitle: true,
